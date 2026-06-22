@@ -6,7 +6,6 @@ import jakarta.persistence.Entity;
 @Entity
 @DiscriminatorValue("LIBRO")
 public class Libro extends Catalogo {
-
     private String autore;
     private String genere;
 
@@ -24,16 +23,8 @@ public class Libro extends Catalogo {
         return autore;
     }
 
-    public void setAutore(String autore) {
-        this.autore = autore;
-    }
-
     public String getGenere() {
         return genere;
-    }
-
-    public void setGenere(String genere) {
-        this.genere = genere;
     }
 
     @Override

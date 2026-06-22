@@ -8,7 +8,7 @@ import java.time.LocalDate;
 @Table(name = "utente")
 public class Utente {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "numero_tessera")
     private Long numeroTessera;
 
@@ -17,7 +17,6 @@ public class Utente {
 
     @Column(name = "data_nascita")
     private LocalDate dataNascita;
-
 
     public Utente() {
     }
@@ -40,25 +39,15 @@ public class Utente {
         return nome;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
 
     public String getCognome() {
         return cognome;
-    }
-
-    public void setCognome(String cognome) {
-        this.cognome = cognome;
     }
 
     public LocalDate getDataNascita() {
         return dataNascita;
     }
 
-    public void setDataNascita(LocalDate dataNascita) {
-        this.dataNascita = dataNascita;
-    }
 
     @Override
     public String toString() {

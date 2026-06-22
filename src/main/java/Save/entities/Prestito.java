@@ -5,12 +5,12 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "prestito")
 public class Prestito {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @ManyToOne
     @JoinColumn(name = "utente_id")
+
     private Utente utente;
     @ManyToOne
     @JoinColumn(name = "elemento_ISBN")
@@ -24,7 +24,6 @@ public class Prestito {
 
     @Column(name = "data_restituzione_effettiva")
     private LocalDate dataRestituzioneEffettiva;
-
 
     public Prestito() {
     }
@@ -57,32 +56,20 @@ public class Prestito {
         return elementoPrestato;
     }
 
-    public void setElementoPrestato(Catalogo elementoPrestato) {
-        this.elementoPrestato = elementoPrestato;
-    }
+
 
     public LocalDate getDataInizioPrestito() {
         return dataInizioPrestito;
     }
 
-    public void setDataInizioPrestito(LocalDate dataInizioPrestito) {
-        this.dataInizioPrestito = dataInizioPrestito;
-    }
 
     public LocalDate getDataRestituzionePrevista() {
         return dataRestituzionePrevista;
     }
 
-    public void setDataRestituzionePrevista(LocalDate dataRestituzionePrevista) {
-        this.dataRestituzionePrevista = dataRestituzionePrevista;
-    }
 
     public LocalDate getDataRestituzioneEffettiva() {
         return dataRestituzioneEffettiva;
-    }
-
-    public void setDataRestituzioneEffettiva(LocalDate dataRestituzioneEffettiva) {
-        this.dataRestituzioneEffettiva = dataRestituzioneEffettiva;
     }
 
     @Override
@@ -92,7 +79,7 @@ public class Prestito {
         if (dataRestituzioneEffettiva != null) {
             stringaRestituzione = dataRestituzioneEffettiva.toString();
         } else {
-            stringaRestituzione = "NON ANCORA RESTITUITO";
+            stringaRestituzione = "Non restituito";
         }
         return "Prestito ID: " + id +
                 "Utente: " + utente.getNome() + " " + utente.getCognome() +
