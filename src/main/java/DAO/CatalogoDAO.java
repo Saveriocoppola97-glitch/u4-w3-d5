@@ -23,7 +23,7 @@ public class CatalogoDAO {
             if (transaction.isActive()) {
                 transaction.rollback();
             }
-            System.err.println("Errore" + e.getMessage());
+            System.out.println("Errore" + e.getMessage());
         }
     }
 
@@ -46,7 +46,7 @@ public class CatalogoDAO {
                 if (transaction.isActive()) {
                     transaction.rollback();
                 }
-                System.err.println("Errore: " + e.getMessage());
+                System.out.println("Errore: " + e.getMessage());
             }
         } else {
             System.out.println("Impossibile eliminare: " + isbn);
@@ -55,12 +55,13 @@ public class CatalogoDAO {
 
     public List<Libro> findByAutore(String autore) {
         try {
-            TypedQuery<Libro> query = em.createQuery("SELECT l FROM Libro l WHERE l.autore = :autore", Libro.class);
-            query.setParameter("autore", autore);
-            return query.getResultList();
+            TypedQuery<Libro> query = em.createQuery("SELECT l FROM Libro l WHERE l.autore = :parametroAutore", Libro.class);
+            query.setParameter("parametroAutore", autore);
+            List<Libro> listaRisultati = query.getResultList();
+            return listaRisultati;
         } catch (Exception e) {
-            System.err.println("Errore" + e.getMessage());
-            return java.util.Collections.emptyList();
+            System.out.println("Errore: " + e.getMessage());
+            return null;
         }
     }
 }

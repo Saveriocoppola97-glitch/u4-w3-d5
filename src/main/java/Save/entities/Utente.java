@@ -1,5 +1,4 @@
 package Save.entities;
-
 import jakarta.persistence.Table;
 import jakarta.persistence.*;
 import java.time.LocalDate;

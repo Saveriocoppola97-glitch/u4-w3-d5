@@ -16,12 +16,12 @@ public class UtenteDAO {
             transaction.begin();
             em.persist(utente);
             transaction.commit();
-            System.out.println("Utente registrato Numero: " + utente.getNumeroTessera());
+            System.out.println("Utente registrato: " + utente.getNumeroTessera());
         } catch (Exception e) {
             if (transaction.isActive()) {
                 transaction.rollback();
             }
-            System.err.println("Errore " + e.getMessage());
+            System.out.println("Errore: " + e.getMessage());
         }
     }
     public Utente findByNumeroTessera(Long numeroTessera) {

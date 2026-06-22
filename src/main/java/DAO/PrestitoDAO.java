@@ -23,11 +23,8 @@ public class PrestitoDAO {
             if (transaction.isActive()) {
                 transaction.rollback();
             }
-            System.err.println("Errore: " + e.getMessage());
+            System.out.println("Errore: " + e.getMessage());
         }
     }
 
-    public Prestito findById(Long id) {
-        return em.find(Prestito.class, id);
-    }
 }
